@@ -70,8 +70,9 @@ platform actually needs:
 | Qwen3.5 9B | 16 GB RAM | `mlx-community/Qwen3.5-9B-6bit` | `unsloth/Qwen3.5-9B-GGUF` → `Qwen3.5-9B-Q6_K.gguf` |
 | Qwen3.5 9B Compact | 12 GB RAM | `mlx-community/Qwen3.5-9B-4bit` | `unsloth/Qwen3.5-9B-GGUF` → `Qwen3.5-9B-Q4_K_M.gguf` |
 | Qwen3 0.6B | 4 GB RAM | `mlx-community/Qwen3-0.6B-4bit` | `unsloth/Qwen3-0.6B-GGUF` → `Qwen3-0.6B-Q4_K_M.gguf` |
+| Qwen4 35B-A3B | 24 GB with SSD-backed n-grams and a short context (estimated) | `mlx-community/Qwen4-35B-A3B-3bit` | `bartowski/Qwen4-35B-A3B-GGUF` → `Qwen4-35B-A3B-IQ3_XXS.gguf` |
 
-Qwen3.5 9B is the one to use for real work. The Compact variant is the same
+Qwen3.5 9B is the default for everyday coding. The Compact variant is the same
 model squeezed smaller for machines with less memory. Qwen3 0.6B is not a
 serious coding model; it downloads in seconds and proves the installation
 works.
@@ -191,6 +192,26 @@ myai models select qwen3.5-9b-compact
 myai models delete unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q6_K.gguf
 myai models usage
 ```
+
+**Qwen4 on a 24 GB Apple Silicon Mac.** Use mlx-serve 26.12.1 or later.
+If you have an older Homebrew installation, run
+`brew update && brew upgrade ddalcu/mlx-serve/mlx-serve`. The 3-bit MLX
+download is 25.24 GB. This version of mlx-serve reads the n-gram table
+from SSD on demand. On a 24 GB Mac, start under **Configure** by setting
+**Output tokens** to 2,048, then **Context** to 8,192. These settings apply
+to the active MyAI configuration. Run:
+
+```bash
+myai models select qwen4-35b-a3b
+myai test
+```
+
+Selecting downloads the model if needed. With llama.cpp, MyAI uses a
+27.92 GB GGUF. Use a build with Qwen4 support and leave **Keep model in RAM**
+off on a 24 GB machine so the backend can use its default loading mode.
+[mlx-serve release notes](https://github.com/ddalcu/mlx-serve/releases/tag/v26.12.1)
+and the [llama.cpp model notes](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF)
+describe how each backend loads the n-gram table.
 
 A model that is already downloaded is never fetched again, and MyAI checks
 free disk space before starting a download. Interrupted downloads resume.
