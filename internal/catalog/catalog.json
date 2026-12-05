@@ -3,7 +3,7 @@
     {
       "id": "qwen3.5-9b",
       "name": "Qwen3.5 9B",
-      "summary": "The default. Best coding quality of the three, and the one to pick if the machine has the memory for it.",
+      "summary": "The default for everyday coding on machines with at least 16 GB of RAM.",
       "goodAt": "Multi-file changes, following a plan, reading unfamiliar code, writing tests.",
       "needsRAM": "16 GB or more",
       "context": 131072,
@@ -81,6 +81,34 @@
           "file": "Qwen3-0.6B-Q4_K_M.gguf",
           "quant": "Q4_K_M",
           "size": 396705472
+        }
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B-A3B",
+      "summary": "Compact 3-bit build for coding. Use mlx-serve 26.12.1 or later, or a llama.cpp build with Qwen4 support.",
+      "goodAt": "Multi-step coding tasks and tool use.",
+      "needsRAM": "24 GB with SSD-backed n-grams and a short context (estimated)",
+      "context": 1048576,
+      "output": 16384,
+      "artifacts": [
+        {
+          "os": ["darwin"],
+          "arch": ["arm64"],
+          "backend": "mlx-serve",
+          "repo": "mlx-community/Qwen4-35B-A3B-3bit",
+          "quant": "3-bit",
+          "size": 25242201981
+        },
+        {
+          "os": ["windows", "linux", "darwin"],
+          "arch": ["amd64", "arm64"],
+          "backend": "llama.cpp",
+          "repo": "bartowski/Qwen4-35B-A3B-GGUF",
+          "file": "Qwen4-35B-A3B-IQ3_XXS.gguf",
+          "quant": "IQ3_XXS",
+          "size": 27919995168
         }
       ]
     }
